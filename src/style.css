@@ -32,6 +32,7 @@ section { position: relative; scroll-margin-top: 0 }
 .floor::after { content: ''; position: absolute; inset: auto 12% 0; height: 3px; background: linear-gradient(90deg, transparent, var(--hue) 20%, #fff 50%, var(--hue) 80%, transparent); box-shadow: 0 0 28px 4px var(--hue) }
 .figures { position: absolute; inset: 0; --s: min(97svh, 118vw) }
 .fig, .poster { position: absolute; left: 50%; bottom: -1px; width: var(--s); height: var(--s); max-width: none; margin-left: calc(var(--s) / -2); transform-origin: 50% 100%; will-change: transform, filter; -webkit-mask: linear-gradient(#000 78%, transparent 99%); mask: linear-gradient(#000 78%, transparent 99%) }
+.fig.fade { animation: fade 1.2s } @keyframes fade { from { opacity: 0 } }
 .js .poster { visibility: hidden }
 .lines { position: absolute; inset: 0; pointer-events: none; z-index: 20 }
 .line { position: absolute; bottom: 13svh; width: min(35vw, 540px); opacity: 0; visibility: hidden } .line.on { visibility: visible } .line a { pointer-events: auto }

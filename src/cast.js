@@ -16,7 +16,7 @@ export function createCast({ box, base, reduced }) {
   const url = (f, k) => `${dir}/${f.who}/${String(k).padStart(3, '0')}.webp`;
   const load = (f, k) => f.f[k] ??= new Promise(done => {
     const im = new Image(); im.decoding = 'async'; im.src = url(f, k);
-    im.onload = () => { im.ok = true; f.f[k].im = im; done(); if (Math.abs(k - f.want) < 5) draw(f, f.want, true); }; im.onerror = done;
+    im.onload = () => { f.f[k].im = im; done(); if (f.shown >= 0 && Math.abs(k - f.want) < 5) draw(f, f.want, true); }; im.onerror = done;
   });
   function draw(f, k, force) {
     k = Math.round(clamp(k, 0, f.n - 1)); f.want = k;
@@ -57,7 +57,10 @@ export function createCast({ box, base, reduced }) {
 
   async function intro() {
     if (reduced || scrollY > innerHeight) { await load(lead, lead.n - 1); draw(lead, lead.n - 1); return; }
-    await batch(range(lead.n, 0, 2).map(k => [lead, k])); batch(range(lead.n, 1, 2).map(k => [lead, k]));
+    // Slow connection: do not keep people waiting on a black page. Show her as soon as one frame is here and skip the intro.
+    const first = load(lead, lead.n - 1), frames = batch(range(lead.n, 0, 3).map(k => [lead, k]));
+    if (await Promise.race([frames.then(() => true), new Promise(r => setTimeout(r, 2200))]) !== true) { await first; lead.c.classList.add('fade'); draw(lead, lead.n - 1, true); return; }
+    batch(range(lead.n, 0, 1).map(k => [lead, k]));
     const t0 = performance.now(), D = 2300;
     await new Promise(done => { const go = t => { const q = clamp((t - t0) / D); draw(lead, q * (lead.n - 1)); q < 1 ? requestAnimationFrame(go) : done(); }; requestAnimationFrame(go); });
   }

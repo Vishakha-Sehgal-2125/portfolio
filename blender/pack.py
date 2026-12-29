@@ -9,6 +9,6 @@ for who in sorted(os.listdir(src)):
     jobs += [(who, f, f == fr[-1]) for f in fr]
 def one(j):
     who, f, last = j; im = Image.open(f'{src}/{who}/{f}').convert('RGBA'); n = f[:-4]
-    for d, px, q in (('l', 960, 80), ('s', 600, 74)): im.resize((px, px), Image.LANCZOS).save(f'{dst}/{d}/{who}/{n}.webp', quality=q, alpha_quality=85, method=5)
+    for d, px, q in (('l', 900, 68), ('s', 560, 64)): im.resize((px, px), Image.LANCZOS).save(f'{dst}/{d}/{who}/{n}.webp', quality=q, alpha_quality=70, method=6)
     if last: im.save(f'{dst}/{who}.webp', quality=86, method=6)
 with ThreadPoolExecutor(6) as ex: list(ex.map(one, jobs))
