@@ -1,20 +1,13 @@
-import { chromium } from 'playwright-core';
-const [,, dir, url='http://localhost:4173/'] = process.argv;
-const b = await chromium.launch({ channel: 'msedge', args: ['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist'] });
-const run = async (name, vp, extra, list) => {
-  const c = await b.newContext({ viewport: vp, ...extra }); const p = await c.newPage(); const errs=[];
-  p.on('console', m => ['error','warning'].includes(m.type()) && errs.push(m.text().slice(0,400))); p.on('pageerror', e => errs.push('PAGE '+e.message));
-  p.on('response', r => r.status()>=400 && errs.push(r.status()+' '+r.url()));
-  await p.goto(url); await p.waitForFunction(() => document.documentElement.matches('.ready,.flat'), null, {timeout: 20000}).catch(()=>errs.push('not ready'));
-  await p.waitForTimeout(1100); if (list.includes(0)) await p.screenshot({ path: `${dir}/${name}-0.jpg`, quality: 80, type:'jpeg' });
-  for (const i of list) { if (!i) continue;
-    await p.evaluate(i => { const s=document.querySelectorAll('main>section')[i]; scrollTo({top:s.offsetTop + (innerWidth<820?0:innerHeight*.18), behavior:'instant'}); }, i);
-    await p.waitForTimeout(2300); await p.screenshot({ path: `${dir}/${name}-${i}.jpg`, quality: 80, type:'jpeg' });
-  }
-  const info = await p.evaluate(() => ({ cls: document.documentElement.className, over: document.documentElement.scrollWidth - innerWidth, st: window.__world?.state, h: document.documentElement.scrollHeight }));
-  console.log(name, JSON.stringify(info), errs.slice(0,6)); await c.close();
-};
-const D={width:1440,height:810}, M={width:390,height:844}, T={hasTouch:true,isMobile:true,deviceScaleFactor:2};
-const A=[0,1,2,3], B=[4,5,6,7];
-await Promise.all([run('d',D,{},A),run('d',D,{},B),run('m',M,T,A),run('m',M,T,B)]);
-await b.close();
+// Screenshots of the built site. node scripts/shots.mjs <outdir> <WxH> <stop,stop|sel>
+import { chromium } from 'playwright-core'; import { preview } from 'vite';
+const [out, size = '1440x900', what = '0,1,2'] = process.argv.slice(2), [width, height] = size.split('x').map(Number);
+const srv = await preview({ preview: { port: 0 }, logLevel: 'silent' }), url = srv.resolvedUrls.local[0];
+const b = await chromium.launch({ channel: 'msedge', args: ['--enable-gpu', '--use-angle=d3d11'] }), p = await b.newPage({ viewport: { width, height }, isMobile: width < 800, hasTouch: width < 800 });
+p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => m.type() === 'error' && console.log('CON', m.text()));
+await p.goto(url); await p.waitForSelector('html.loaded', { timeout: 40000 });
+for (const w of what.split(',')) {
+  if (w[0] === 'p') { await p.evaluate(v => window.__cast.C.place(v), +w.slice(1)); await p.screenshot({ path: `${out}/${size}-${w}.png` }); continue; }   // p1.4 = a moment between two stops
+  await p.evaluate(w => { const n = Number(w); const s = window.__cast.stops(); const hero = document.querySelector('#top'); scrollTo(0, Number.isNaN(n) ? document.querySelector(w).getBoundingClientRect().top + scrollY : n <= 6 ? (hero.offsetHeight - innerHeight) * n / 6 : s[Math.round(n)]); }, w);
+  await p.waitForTimeout(+process.env.WAIT || 1900); await p.screenshot({ path: `${out}/${size}-${w.replace(/\W/g, '')}.png` });
+}
+await b.close(); await srv.close(); process.exit(0);

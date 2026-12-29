@@ -1,4 +1,14 @@
 // All project, tool and review content lives here.
+// The versions of her that step out on scroll, in order. `side` is where she lands; the words take the other side.
+export const cast = [
+  { who: 'lead', title: 'I build AI agents that take repeated work off your team.', text: 'AI/ML engineer and published IEEE researcher. Open to Applied AI and Agentic AI roles, and to freelance projects.' },
+  { who: 'dev', side: -1, title: 'I write the code.', text: 'Design, build, test, ship. I stay with a system from the first sketch until it runs without me.', tags: ['Python', 'FastAPI', 'Postgres', 'PyTorch'] },
+  { who: 'robot', side: 1, title: 'I build the agents.', text: 'They answer, sort, log and follow up. When one is not sure, it hands over to a person.', tags: ['Claude', 'n8n', 'LangChain', 'Vapi'] },
+  { who: 'boss', side: 1, title: 'I talk business.', text: 'I join the client call, find the work that eats your week, and plan what to automate first.', tags: ['Client calls', 'Proposals', 'CRM pipelines'] },
+  { who: 'biker', side: 1, title: 'I ride.', text: 'Helmet on, eyes on the road. I work the same way: full focus, and I check the gear before I go.' },
+  { who: 'nerd', side: -1, title: 'I do the homework.', text: 'Primary author of a paper on how neural networks get fooled, at the 4th IEEE International Conference ICTBIG-2024.', tags: ['Research', 'Evaluation', 'Testing'] },
+  { who: 'all', title: 'You hire one person. All of them show up.', text: '' },
+];
 export const projects = [
   { need: 'Your website should answer people at 2 am.', name: 'AI front desk for small businesses',
     what: 'Give it a website and visitors get answers from that business’s own pages, with links to the source. When it is not sure, it hands over to a person.',
@@ -7,22 +17,22 @@ export const projects = [
     tools: ['Python', 'FastAPI', 'Postgres + pgvector', 'Supabase', 'Gemini'],
     video: 'deskmate', alt: 'A cafe website chat answers a question about Friday evening and links its sources',
     links: [['Try it on a demo cafe', 'https://vishakha-sehgal-2125.github.io/deskmate-demo-sites/cafe/'], ['Try it on a demo clinic', 'https://vishakha-sehgal-2125.github.io/deskmate-demo-sites/clinic/']],
-    note: 'The demo runs on free hosting, so the first answer can take a minute or two.', hue: 'coral' },
+    note: 'The demo runs on free hosting, so the first answer can take a minute or two.', hue: 'crimson' },
   { need: 'Your phone rings in two languages.', name: 'AI voice receptionist for a clinic',
     what: 'A demo receptionist that takes patient calls in Spanish and Basque.',
     did: 'Designed the call flows and chose the tool stack.',
     flow: ['Caller speaks', 'Deepgram listens', 'Vapi runs the call', 'n8n does the task', 'Azure TTS or ElevenLabs replies'],
-    tools: ['Vapi', 'Deepgram', 'Azure TTS', 'ElevenLabs', 'n8n'], hue: 'sky' },
+    tools: ['Vapi', 'Deepgram', 'Azure TTS', 'ElevenLabs', 'n8n'], hue: 'blue' },
   { need: 'Your meetings mix languages.', name: 'Live meeting captions and translation',
     what: 'A Chrome extension captions a meeting as it happens and translates it. A local app keeps every meeting searchable and summarised. Nothing leaves the computer.',
     did: 'Built the extension, the history app and the accuracy tests in English, Hindi and Hinglish.',
     tools: ['Whisper', 'NLLB', 'Flask', 'SQLite', 'Ollama', 'Chrome extension'],
-    video: 'dubhashi-dash', alt: 'Dashboard with saved meetings, a summary and a searchable transcript', hue: 'mint' },
+    video: 'dubhashi-dash', alt: 'Dashboard with saved meetings, a summary and a searchable transcript', hue: 'cyan' },
   { need: 'You need to know if a story is worth sharing.', name: 'Misinformation checker',
     what: 'Paste text, a link or a screenshot. It says whether the writing reads as reliable or misleading and shows the words that tipped it.',
     did: 'Rebuilt my earlier fake news detector (TF-IDF with Naive Bayes, then BERT) with explanations, a feedback loop and tests of what breaks it.',
     tools: ['PyTorch', 'DistilBERT', 'scikit-learn', 'Tesseract OCR', 'Flask'],
-    image: 'kasauti', alt: 'Result screen saying a post reads like a misleading story, with the deciding words highlighted', hue: 'pink' },
+    image: 'kasauti', alt: 'Result screen saying a post reads like a misleading story, with the deciding words highlighted', hue: 'violet' },
 ];
 export const more = [
   { need: 'You can’t see where the week went', name: 'Trackly, an in-house time and productivity tracker', what: 'Weekly task planning, separate admin and employee access, reporting dashboards and automated task management. I later moved its data from Google Sheets to Postgres.', tools: ['Google Apps Script', 'Google Sheets', 'JavaScript', 'Supabase'] },
@@ -46,17 +56,17 @@ export const combos = [
 ];
 export const others = ['Python', 'C++', 'C', 'SQL', 'MongoDB', 'FastAPI', 'Git', 'GitHub', 'Codex', 'Power BI'];
 export const skills = [
-  ['Build AI that acts', ['AI agent development', 'Workflow automation', 'Voice agent call flows', 'Human approval steps', 'Reusable Claude skills']],
-  ['Make models useful', ['Transformer fine-tuning', 'Retrieval (RAG)', 'Text classification', 'Speech to text and OCR', 'Evaluation and testing']],
-  ['Connect the business', ['CRM pipelines and calendars', 'API integration', 'Spreadsheet automation', 'Dashboards and reporting', 'Email authentication']],
-  ['Bring people along', ['Client calls', 'Proposals', 'Loom walkthroughs', 'Visual growth plans', 'AI video and content']],
+  ['robot', 'cyan', 'Build AI that acts', ['AI agent development', 'Workflow automation', 'Voice agent call flows', 'Human approval steps', 'Reusable Claude skills']],
+  ['nerd', 'violet', 'Make models useful', ['Transformer fine-tuning', 'Retrieval (RAG)', 'Text classification', 'Speech to text and OCR', 'Evaluation and testing']],
+  ['dev', 'blue', 'Connect the business', ['CRM pipelines and calendars', 'API integration', 'Spreadsheet automation', 'Dashboards and reporting', 'Email authentication']],
+  ['boss', 'amber', 'Bring people along', ['Client calls', 'Proposals', 'Loom walkthroughs', 'Visual growth plans', 'AI video and content']],
 ];
 export const extras = [
-  { t: 'Published at an IEEE conference', d: 'Primary author of “Adversarial Threats and Protections in Deep Neural Networks”, 4th IEEE International Conference ICTBIG-2024. It looks at how small changes to an image fool a model, and how to defend it.', link: ['See the experiments', 'https://github.com/Vishakha-Sehgal-2125/Adversarial_Attackks-Defences_in_DNN'], big: true, hue: 'yellow' },
-  { t: 'A sofa in your room', d: 'A concept demo that lets shoppers place a 3D sofa in their own space.', link: ['Open the demo', 'https://vishakha-sehgal-2125.github.io/sofa-ar-demo/'], hue: 'coral' },
-  { t: 'AI video', d: 'Ads, creator content and an online gallery that fills itself from a spreadsheet.', hue: 'pink' },
-  { t: 'A bottle flip judge', d: 'Computer vision that tracks a bottle, counts its flips and judges the landing. Built, and waiting for real footage to be tested on.', hue: 'mint' },
-  { t: 'Certifications', d: 'Python (IIT Mumbai Symposium), SQL (Oracle DevGym), Power BI (Be10x), Modern Frontend (Udemy).', hue: 'sky' },
+  { t: 'Published at an IEEE conference', d: 'Primary author of “Adversarial Threats and Protections in Deep Neural Networks”, 4th IEEE International Conference ICTBIG-2024. It looks at how small changes to an image fool a model, and how to defend it.', link: ['See the experiments', 'https://github.com/Vishakha-Sehgal-2125/Adversarial_Attackks-Defences_in_DNN'], big: true, hue: 'amber' },
+  { t: 'A sofa in your room', d: 'A concept demo that lets shoppers place a 3D sofa in their own space.', link: ['Open the demo', 'https://vishakha-sehgal-2125.github.io/sofa-ar-demo/'], hue: 'crimson' },
+  { t: 'AI video', d: 'Ads, creator content and an online gallery that fills itself from a spreadsheet.', hue: 'violet' },
+  { t: 'A bottle flip judge', d: 'Computer vision that tracks a bottle, counts its flips and judges the landing. Built, and waiting for real footage to be tested on.', hue: 'cyan' },
+  { t: 'Certifications', d: 'Python (IIT Mumbai Symposium), SQL (Oracle DevGym), Power BI (Be10x), Modern Frontend (Udemy).', hue: 'blue' },
 ];
 // Add reviews as { quote, who } or { image: 'review-1.webp', alt }. Files go in public/media.
 export const reviews = [];

@@ -5,112 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vishakha Sehgal, AI/ML Engineer who builds AI agents</title>
 <meta name="description" content="Vishakha Sehgal is an AI/ML engineer and published IEEE researcher. She builds AI agents, voice receptionists, RAG assistants and business automations.">
-<meta name="theme-color" content="#1b1024">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vishakha Sehgal, AI/ML Engineer">
-<meta property="og:description" content="I build AI agents that take repeated work off your team. Press a key and look around.">
+<meta property="og:description" content="I build AI agents that take repeated work off your team.">
 <meta property="og:image" content="%BASE_URL%og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml">
-<link rel="preload" href="%BASE_URL%mini.glb" as="fetch" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vishakha Sehgal","jobTitle":"AI/ML Engineer","sameAs":["https://github.com/Vishakha-Sehgal-2125","https://linkedin.com/in/vishakha-sehgal-0812ab234"]}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#ship">Skip to the work</a>
-<div id="world" aria-hidden="true"><canvas id="c"></canvas></div>
-
+<a class="skip" href="#work">Skip to the work</a>
 <header class="bar">
-  <nav aria-label="Sections, one key each"><ol id="keys">
-    <li><a href="#top" data-k="V">V<span>ishakha</span></a></li>
-    <li><a href="#iam" data-k="I">I<span> am</span></a></li>
-    <li><a href="#ship" data-k="S">S<span>hipped</span></a></li>
-    <li><a href="#tools" data-k="H">H<span>andy tools</span></a></li>
-    <li><a href="#abilities" data-k="A">A<span>bilities</span></a></li>
-    <li><a href="#kind" data-k="K">K<span>ind words</span></a></li>
-    <li><a href="#highlights" data-k="H">H<span>ighlights</span></a></li>
-    <li><a href="#ask" data-k="A">A<span>sk me</span></a></li>
-  </ol></nav>
+  <a class="mark" href="#top">Vishakha Sehgal</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#tools">Tools</a><a href="#skills">Skills</a><a class="hire" href="#contact">Contact</a></nav>
 </header>
 
 <main>
-<section id="top" class="hero" data-i="0">
-  <div class="hero-copy">
-    <h1><span>Vishakha</span> <span>Sehgal</span></h1>
-    <p class="lead">I build AI agents that take repeated work off your team.</p>
-    <p class="sub">AI/ML engineer and published IEEE researcher. Open to Applied AI and Agentic AI roles, and to freelance projects.</p>
-    <p class="cta"><a class="key coral" href="#ship">See what I shipped</a><a class="key" href="#ask">Ask me</a></p>
-  </div>
-  <p class="hint"><span class="fine">Scroll, or press <kbd>I</kbd>, and she jumps.</span><span class="coarse">Scroll and she jumps.</span></p>
-</section>
-
-<section id="iam" data-i="1">
-  <div class="stage"><h2><b>I</b> am an engineer who likes the whole job.</h2></div>
-  <div class="sheet">
-    <div class="who">
-      <!-- PHOTO: save her photo as public/photo.jpg (4:5) and change this src to photo.jpg -->
-      <figure class="photo"><img src="%BASE_URL%portrait.webp" width="640" height="800" loading="lazy" alt="Blocky 3D version of Vishakha: brown hair, square glasses, cream hoodie"></figure>
-      <div>
-        <p class="big">I trained in AI and data science, fine-tuned language models for real products, and published research on how neural networks get fooled.</p>
-        <p>These days I build agents that answer, sort, log and follow up inside real businesses. I join the first client call, design the system, build it, and record the walkthrough that shows your team how to use it.</p>
-      </div>
-    </div>
-    <ul class="stats"><li><b>15+</b> clients</li><li><b>8+</b> countries</li><li><b>1.5+</b> years of experience</li></ul>
-    <h3>How I got here</h3>
-    <ol class="path">
-      <li><time>Apr 2026 to now</time><div><b>AI Agent Developer</b><p>Digital marketing and AI automation agency. Agents for recurring workflows, CRM builds, automations, client calls and walkthroughs.</p></div></li>
-      <li><time>Aug 2025 to Feb 2026</time><div><b>AI/ML Developer</b><p>Software company. Fine-tuned transformers for text classification, built evaluation pipelines, and shipped Flask APIs for real-time inference.</p></div></li>
-      <li><time>Jul to Aug 2024</time><div><b>AI/ML Trainee</b><p>Remote internship. Built and benchmarked supervised models in scikit-learn.</p></div></li>
-      <li><time>2021 to 2025</time><div><b>B.Tech, Artificial Intelligence and Data Science</b><p>CGPA 7.9 out of 10.</p></div></li>
-    </ol>
+<section id="top" class="cast" aria-label="Introduction">
+  <div class="stage">
+    <h1 class="name" aria-label="Vishakha Sehgal"><span aria-hidden="true">Vishakha</span></h1>
+    <div class="floor" aria-hidden="true"></div>
+    <div class="figures" id="figures" aria-hidden="true"><img class="poster" src="%BASE_URL%cast/lead.webp" width="1000" height="1000" alt=""></div>
+    <div class="lines" id="lines"></div>
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
   </div>
 </section>
 
-<section id="ship" data-i="2">
-  <div class="stage"><h2><b>S</b>hipped. This is why you need me.</h2></div>
-  <div class="sheet bare" id="work"></div>
+<section id="who" class="who">
+  <div class="say"><p id="statement">I trained in AI and data science, fine-tuned language models for real products, and published research on how neural networks get fooled. Now I build agents that answer, sort, log and follow up inside real businesses.</p></div>
+  <ul class="stats"><li><b>15+</b><span>clients</span></li><li><b>8+</b><span>countries</span></li><li><b>1.5+</b><span>years of experience</span></li></ul>
+  <ol class="path" id="path">
+    <li><time>Apr 2026 to now</time><div><h3>AI Agent Developer</h3><p>Digital marketing and AI automation agency. Agents for recurring workflows, CRM builds, automations, client calls and walkthroughs.</p></div></li>
+    <li><time>Aug 2025 to Feb 2026</time><div><h3>AI/ML Developer</h3><p>Software company. Fine-tuned transformers for text classification, built evaluation pipelines, and shipped Flask APIs for real-time inference.</p></div></li>
+    <li><time>Jul to Aug 2024</time><div><h3>AI/ML Trainee</h3><p>Remote internship. Built and benchmarked supervised models in scikit-learn.</p></div></li>
+    <li><time>2021 to 2025</time><div><h3>B.Tech, Artificial Intelligence and Data Science</h3><p>CGPA 7.9 out of 10.</p></div></li>
+  </ol>
 </section>
 
-<section id="tools" data-i="3">
-  <div class="stage"><h2><b>H</b>andy tools. Every job is a shortcut.</h2></div>
-  <div class="sheet"><p class="big">You would press Ctrl + C to copy. This is what I press to get other things done.</p>
-    <ul id="combos"></ul>
-    <h3>Also on the keyboard</h3><p id="more" class="chips"></p></div>
+<section id="work" class="work" aria-labelledby="work-h">
+  <div class="pin"><div class="track" id="track"><header class="lead-in"><h2 id="work-h">Work that answers, listens and checks.</h2><p>Four systems I designed and built.</p></header></div>
+  <div class="rail" aria-hidden="true"><i></i></div></div>
 </section>
 
-<section id="abilities" data-i="4">
-  <div class="stage"><h2><b>A</b>bilities, sorted by what you need.</h2></div>
-  <div class="sheet"><div id="skills"></div></div>
+<section id="more" class="more"><h2>Which of these sounds like your week?</h2><ul id="rows"></ul></section>
+
+<section id="tools" class="tools">
+  <div class="tools-copy"><h2>Every job is a shortcut.</h2><p>Pick a job. The keys I press for it light up.</p><div id="combos" class="combos" role="group" aria-label="Jobs and the tools I use"></div></div>
+  <div class="deck"><canvas id="keys" aria-hidden="true"></canvas><p id="stack" class="stack" role="status"></p></div>
+  <p id="others" class="others"></p>
 </section>
 
-<section id="kind" data-i="5">
-  <div class="stage"><h2><b>K</b>ind words.</h2></div>
-  <div class="sheet" id="reviews"></div>
-</section>
+<section id="skills" class="skills"><h2>What you get when you bring me in.</h2><div id="pile"></div></section>
 
-<section id="highlights" data-i="6">
-  <div class="stage"><h2><b>H</b>ighlights from the other keys.</h2></div>
-  <div class="sheet bare" id="extras"></div>
-</section>
+<section id="extras" class="extras"><h2>Off the main road.</h2><div class="bento" id="bento"></div></section>
 
-<section id="ask" class="ask" data-i="7">
-  <div class="stage"><h2><b>A</b>sk me.</h2></div>
-  <div class="sheet">
-    <p class="big">Hiring for an AI role, or stuck with work that should run itself? Tell me what it is and I will tell you how I would build it.</p>
-    <p class="cta"><a class="key coral" href="mailto:vishakhasehgal2211@gmail.com?subject=Hello%20Vishakha">Email me</a><button class="key" id="copy" type="button" data-mail="vishakhasehgal2211@gmail.com">Copy my email</button></p>
-    <p class="cta"><a class="key" href="https://linkedin.com/in/vishakha-sehgal-0812ab234" target="_blank" rel="noopener">LinkedIn</a><a class="key" href="https://github.com/Vishakha-Sehgal-2125" target="_blank" rel="noopener">GitHub</a></p>
-    <p class="end">By the way, she just typed my name. Look at the top of the page.</p>
+<section id="kind" class="kind"><h2>Kind words</h2><div id="reviews"></div></section>
+
+<section id="contact" class="contact">
+  <img src="%BASE_URL%cast/lead.webp" width="1000" height="1000" loading="lazy" alt="">
+  <div>
+    <h2>Give me the work nobody wants to do twice.</h2>
+    <p>Hiring for an AI role, or stuck with work that should run itself? Tell me what it is and I will tell you how I would build it.</p>
+    <p class="cta"><a class="btn main" href="mailto:vishakhasehgal2211@gmail.com?subject=Hello%20Vishakha">Email me</a><button class="btn" id="copy" type="button" data-mail="vishakhasehgal2211@gmail.com">Copy my email</button></p>
+    <p class="cta"><a class="btn" href="https://linkedin.com/in/vishakha-sehgal-0812ab234" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Vishakha-Sehgal-2125" target="_blank" rel="noopener">GitHub</a></p>
   </div>
 </section>
 </main>
-
-<div class="dock" role="group" aria-label="Keyboard settings">
-  <button type="button" id="light" title="Change the lighting"><i></i><span>Auto</span></button>
-  <button type="button" id="sound" aria-pressed="false">Sound off</button>
-  <button type="button" id="short" aria-pressed="true">Shortcuts on</button>
-</div>
-<p id="say" class="sr" role="status"></p>
-<noscript><style>.stage{min-height:0}</style></noscript>
+<footer><button type="button" id="sound" aria-pressed="false">Key sounds off</button><p>Characters made in Blender. Race suit by Elvaerwyn and headset by punkduck, MakeHuman Community, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY</a>, recoloured.</p></footer>
+<p id="status" class="sr" role="status"></p>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

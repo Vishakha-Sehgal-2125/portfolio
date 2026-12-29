@@ -1,8 +1,8 @@
 # Vishakha Sehgal, portfolio
 
-A keyboard you can walk on. VISHAKHA has eight letters and the site has eight sections, so a blocky mini-me jumps from key to key and types her own name as you scroll.
+A black page lit like a gaming laptop. As you scroll, five versions of her step out from behind her: the one who codes, the robot she builds, the boss, the rider and the nerd.
 
-Built with Vite, Three.js and GSAP. The character is modelled, rigged and animated in Blender with Python.
+Built with Vite, GSAP and Three.js. The people are made, dressed, posed, lit and rendered in Blender with Python.
 
 ## Run it
 
@@ -15,21 +15,25 @@ npm run dev
 
 | To change | Do this |
 | --- | --- |
-| Photo | Save it as `public/photo.jpg` (4:5) and change `portrait.webp` to `photo.jpg` in the "I am" section of `index.html` |
+| The hero people and their words | `cast` in `src/content.js` |
+| Projects, tools, skills, extras | `src/content.js` |
 | Reviews | Add `{ quote, who }` or `{ image, alt }` to `reviews` in `src/content.js` |
-| Projects, tools, skills | `src/content.js` |
-| Sections, light effects, jumps | `STOPS` in `src/scene.js` |
+| About text, numbers, timeline, contact | `index.html` |
+| Colours | The first lines of `src/style.css` |
 | Public address | `vite.config.js`, or set `SITE_URL` when building |
 
-## Rebuild the character
+## Rebuild the people
 
-```
-blender -b --factory-startup --python blender/rig.py -- mini.glb
-npx gltf-transform optimize mini.glb public/mini.glb --compress meshopt --texture-compress false
-```
+`blender/people.py` renders the frames (its first lines say what it needs). `python blender/pack.py <OUT>/seq` turns them into the files in `public/cast`.
 
 ## Check it
 
-With `npm run build` and `npm run preview` running: `node scripts/test.mjs <image folder>` tests shortcuts, reduced motion, the no-3D page and speed. It uses Microsoft Edge.
+`npm run build`, then `node scripts/test.mjs` (or one part: `sizes`, `phones`, `jump`, `modes`, `links`, `speed`). `node scripts/still.mjs` remakes the share picture. Both use Microsoft Edge.
 
-Research and design direction: [docs/moodboard.md](docs/moodboard.md).
+## Credits
+
+- Human generator: [MPFB](https://static.makehumancommunity.org/mpfb.html), MakeHuman Community. Skins, hair, suits, glasses, gloves and helmet are CC0 community assets.
+- Race suit by Elvaerwyn (elvs) and wireless headset by punkduck, MakeHuman Community, [CC BY](https://creativecommons.org/licenses/by/4.0/). Both recoloured, and logos removed from the suit.
+- Typeface: Saira, SIL Open Font License.
+
+Design direction: [docs/moodboard.md](docs/moodboard.md).
